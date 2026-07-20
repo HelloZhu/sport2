@@ -22,14 +22,6 @@ export default function HomePage() {
 
           <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-28">
             <div className="mx-auto max-w-3xl text-center">
-              <div className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-brand-500/20 bg-brand-500/10 px-3 py-1.5 text-xs text-brand-300 sm:mb-6 sm:px-4 sm:text-sm">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-500" />
-                </span>
-                Based on 2025–2026 Google Trends data
-              </div>
-
               <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
                 Find the{' '}
                 <span className="bg-gradient-to-r from-brand-400 to-violet-400 bg-clip-text text-transparent">
