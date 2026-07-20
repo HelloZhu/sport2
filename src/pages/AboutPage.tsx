@@ -38,15 +38,6 @@ export default function AboutPage() {
       </section>
 
       <section>
-        <h2 className="text-lg font-semibold text-white">Affiliate disclosure</h2>
-        <p className="mt-3">
-          Some outbound links are affiliate links. If you sign up through them, we may earn a
-          commission at no extra cost to you. That helps cover hosting, but it does not change
-          which tool we recommend for a given task.
-        </p>
-      </section>
-
-      <section>
         <h2 className="text-lg font-semibold text-white">Get in touch</h2>
         <p className="mt-3">
           Spotted an error, want to suggest a comparison, or have a partnership question?{' '}

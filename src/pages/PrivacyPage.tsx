@@ -46,15 +46,6 @@ export default function PrivacyPage() {
       </section>
 
       <section>
-        <h2 className="text-lg font-semibold text-white">Affiliate links</h2>
-        <p className="mt-3">
-          Some links to AI products are affiliate links. Clicking them may set a cookie or tracking
-          parameter from the vendor so they know you came from this site. We do not control those
-          third-party cookies. Check each product's site for its own policy.
-        </p>
-      </section>
-
-      <section>
         <h2 className="text-lg font-semibold text-white">Cookies and local storage</h2>
         <p className="mt-3">
           The site itself does not use advertising cookies or sell your data. Your browser may store

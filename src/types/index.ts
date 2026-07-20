@@ -22,7 +22,6 @@ export interface Scenario {
   description: string
   icon: string
   gradient: string
-  searchVolume: string
   toolIds: string[]
   samplePrompt: string
   howToSlug: string
