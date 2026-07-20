@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { CompareResult, ScenarioId } from '../types'
 import { tools } from '../data/tools'
 
@@ -6,6 +6,12 @@ interface LiveCompareProps {
   scenarioId: ScenarioId
   defaultPrompt: string
   toolIds: string[]
+}
+
+interface UsageState {
+  remainingUses: number
+  dailyLimit: number
+  used: number
 }
 
 export default function LiveCompare({ scenarioId, defaultPrompt, toolIds }: LiveCompareProps) {
@@ -16,6 +22,24 @@ export default function LiveCompare({ scenarioId, defaultPrompt, toolIds }: Live
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [demoMode, setDemoMode] = useState(false)
+  const [usage, setUsage] = useState<UsageState | null>(null)
+
+  useEffect(() => {
+    fetch('/api/compare')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data.remainingUses === 'number') {
+          setUsage({
+            remainingUses: data.remainingUses,
+            dailyLimit: data.dailyLimit,
+            used: data.used,
+          })
+        }
+      })
+      .catch(() => {})
+  }, [])
+
+  const limitReached = usage !== null && usage.remainingUses <= 0
 
   const toggleTool = (id: string) => {
     setSelectedTools((prev) => {
@@ -47,12 +71,26 @@ export default function LiveCompare({ scenarioId, defaultPrompt, toolIds }: Live
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}))
+        if (res.status === 429 && typeof data.dailyLimit === 'number') {
+          setUsage({
+            remainingUses: 0,
+            dailyLimit: data.dailyLimit,
+            used: data.used ?? data.dailyLimit,
+          })
+        }
         throw new Error(data.error || `Request failed (${res.status})`)
       }
 
       const data = await res.json()
       setResults(data.results)
       setDemoMode(data.demoMode)
+      if (typeof data.remainingUses === 'number' && typeof data.dailyLimit === 'number') {
+        setUsage({
+          remainingUses: data.remainingUses,
+          dailyLimit: data.dailyLimit,
+          used: data.used ?? data.dailyLimit - data.remainingUses,
+        })
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong')
     } finally {
@@ -64,6 +102,28 @@ export default function LiveCompare({ scenarioId, defaultPrompt, toolIds }: Live
 
   return (
     <div className="space-y-5 sm:space-y-6">
+      {usage && (
+        <div
+          className={`rounded-xl border px-4 py-3 text-sm ${
+            limitReached
+              ? 'border-rose-500/20 bg-rose-500/5 text-rose-200'
+              : 'border-white/10 bg-white/5 text-slate-300'
+          }`}
+        >
+          {limitReached ? (
+            <>
+              <strong>Daily limit reached.</strong> You&apos;ve used all {usage.dailyLimit} AI
+              comparisons for today. Come back tomorrow for more.
+            </>
+          ) : (
+            <>
+              <strong>{usage.remainingUses}</strong> of {usage.dailyLimit} AI comparisons remaining
+              today
+            </>
+          )}
+        </div>
+      )}
+
       {/* Tool selector — horizontal scroll on mobile */}
       <div>
         <label className="mb-2 block text-sm font-medium text-slate-300">
@@ -113,7 +173,7 @@ export default function LiveCompare({ scenarioId, defaultPrompt, toolIds }: Live
       <button
         type="button"
         onClick={runCompare}
-        disabled={loading || !prompt.trim()}
+        disabled={loading || !prompt.trim() || limitReached}
         className="btn-primary hidden w-full sm:inline-flex sm:w-auto"
       >
         {loading ? (
@@ -131,7 +191,7 @@ export default function LiveCompare({ scenarioId, defaultPrompt, toolIds }: Live
         <button
           type="button"
           onClick={runCompare}
-          disabled={loading || !prompt.trim()}
+          disabled={loading || !prompt.trim() || limitReached}
           className="btn-primary w-full py-3.5 text-base"
         >
           {loading ? (
