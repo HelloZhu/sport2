@@ -49,14 +49,14 @@ export default function Layout({ children }: LayoutProps) {
 
       <footer className="border-t border-white/10 bg-slate-950 safe-bottom">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <p className="font-display text-sm font-semibold">Best AI For</p>
               <p className="mt-1 text-sm text-slate-400">
                 Compare AI tools with live side-by-side tests.
               </p>
             </div>
-            <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-4">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-4">
               <Link
                 to="/guides"
                 className="flex min-h-10 items-center justify-center rounded-lg bg-white/5 px-3 py-2 text-sm text-slate-400 active:bg-white/10 sm:bg-transparent sm:p-0 sm:hover:text-white"
@@ -74,7 +74,18 @@ export default function Layout({ children }: LayoutProps) {
               ))}
             </div>
           </div>
-          <p className="mt-6 text-center text-xs text-slate-600 sm:mt-8">
+          <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 border-t border-white/10 pt-6 text-sm text-slate-500">
+            <Link to="/about" className="hover:text-slate-300">
+              About
+            </Link>
+            <Link to="/contact" className="hover:text-slate-300">
+              Contact
+            </Link>
+            <Link to="/privacy" className="hover:text-slate-300">
+              Privacy Policy
+            </Link>
+          </div>
+          <p className="mt-4 text-center text-xs text-slate-600">
             © {new Date().getFullYear()} Best AI For. Affiliate links may earn commission.
           </p>
         </div>

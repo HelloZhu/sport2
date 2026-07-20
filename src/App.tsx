@@ -7,6 +7,9 @@ import HowToPage from './pages/HowToPage'
 import TopicPageView from './pages/TopicPageView'
 import VersusPageView from './pages/VersusPageView'
 import GuidesIndexPage from './pages/GuidesIndexPage'
+import PrivacyPage from './pages/PrivacyPage'
+import AboutPage from './pages/AboutPage'
+import ContactPage from './pages/ContactPage'
 
 export default function App() {
   return (
@@ -19,6 +22,9 @@ export default function App() {
         <Route path="/guides" element={<GuidesIndexPage />} />
         <Route path="/best-ai-for-:scenarioId/:topic" element={<TopicPageView />} />
         <Route path="/vs/:slug" element={<VersusPageView />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
       </Routes>
     </Layout>
   )
