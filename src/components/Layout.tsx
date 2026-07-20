@@ -74,9 +74,6 @@ export default function Layout({ children }: LayoutProps) {
               ))}
             </div>
           </div>
-          <p className="mt-6 text-center text-xs text-slate-600 sm:mt-8">
-            © {new Date().getFullYear()} Best AI For. Affiliate links may earn commission.
-          </p>
         </div>
       </footer>
     </div>
