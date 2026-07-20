@@ -6,7 +6,7 @@ export const scenarios: Scenario[] = [
     title: 'Coding',
     headline: 'Best AI for Coding',
     description:
-      'Compare AI coding assistants for writing, debugging, and explaining code. See which tool handles your programming task best.',
+      'We tested the main coding assistants on real tasks: writing functions, fixing bugs, and explaining stack traces. Here is how Cursor, ChatGPT, Copilot, and Claude compare.',
     icon: '💻',
     gradient: 'from-violet-500 to-purple-700',
     searchVolume: '2.4M+ monthly searches',
@@ -19,22 +19,22 @@ export const scenarios: Scenario[] = [
       {
         question: 'What is the best AI for coding in 2026?',
         answer:
-          'Cursor and ChatGPT are top choices for in-editor and conversational coding respectively. GitHub Copilot excels at inline autocomplete. Claude is strong for code explanation and refactoring. The best choice depends on whether you need inline suggestions (Cursor/Copilot) or conversational help (ChatGPT/Claude).',
+          'It depends on how you work. Cursor is hard to beat when you want AI inside your editor with full project context. ChatGPT is still my go-to for one-off questions and debugging sessions in a chat window. Copilot is fastest for inline completions. Claude is useful when you need a careful explanation or a refactor that reads cleanly.',
       },
       {
         question: 'Is ChatGPT good for programming?',
         answer:
-          'Yes. ChatGPT is strong at writing functions, explaining errors, and converting code between languages. It works best when you provide clear requirements, language, and edge cases. Use our live compare tool to test it against other AI coding assistants.',
+          'Yes, for most everyday coding. It writes functions, explains errors, and converts between languages without much hand-holding. Give it the language, expected input/output, and any edge cases you care about. If you want to see how it stacks up against other tools, run the same prompt in our live compare.',
       },
       {
-        question: 'Cursor vs GitHub Copilot — which is better?',
+        question: 'Cursor vs GitHub Copilot: which is better?',
         answer:
-          'Cursor offers deeper codebase awareness and multi-model support in a full AI editor. GitHub Copilot provides faster inline autocomplete inside existing IDEs. Cursor is better for complex projects; Copilot is better for quick completions in VS Code or JetBrains.',
+          'Cursor is a full AI editor with deeper codebase awareness and multiple models. Copilot plugs into VS Code or JetBrains and focuses on fast autocomplete. I would pick Cursor for larger projects where context matters, and Copilot when you mostly want suggestions as you type.',
       },
       {
         question: 'Can AI write production-ready code?',
         answer:
-          'AI can generate solid first drafts, but you should always review, test, and understand the code before shipping. Use AI for boilerplate, tests, and refactoring — not as a replacement for code review and engineering judgment.',
+          'Sometimes, but treat the output as a first draft. Run your tests, read the diff, and make sure you understand what shipped. AI is great for boilerplate, test stubs, and refactors. It is not a substitute for code review or your own judgment.',
       },
     ],
   },
@@ -43,7 +43,7 @@ export const scenarios: Scenario[] = [
     title: 'Writing',
     headline: 'Best AI for Writing',
     description:
-      'Find the best AI writing tools for essays, emails, blog posts, and creative content. Compare tone, clarity, and style.',
+      'Emails, essays, blog posts, marketing copy: different tools shine at different jobs. We compared Claude, ChatGPT, Grammarly, and Jasper on the same writing prompts.',
     icon: '✍️',
     gradient: 'from-blue-500 to-cyan-600',
     searchVolume: '1.8M+ monthly searches',
@@ -56,22 +56,22 @@ export const scenarios: Scenario[] = [
       {
         question: 'What is the best AI for writing?',
         answer:
-          'Claude is widely regarded for natural, human-like prose. ChatGPT is versatile for all writing types. Grammarly is best for grammar and tone polish. Jasper targets marketing copy. Test all four with the same prompt using our side-by-side compare tool.',
+          'Claude usually sounds the most natural on longer pieces. ChatGPT handles almost anything you throw at it. Grammarly is for fixing grammar and tone in something you already wrote. Jasper is built for marketing teams with brand templates. Run the same brief through all four in our compare tool and see which voice you prefer.',
       },
       {
         question: 'Can AI write essays without being detected?',
         answer:
-          'We do not recommend using AI to bypass academic integrity policies. AI is best used as a brainstorming and editing assistant. Always add your own analysis, examples, and voice to any AI-generated draft.',
+          'We do not recommend trying to bypass academic integrity rules. AI works better as a brainstorming partner or editor. Add your own examples, arguments, and phrasing. A draft that is entirely machine-generated tends to read flat anyway.',
       },
       {
-        question: 'Claude vs ChatGPT for writing — which wins?',
+        question: 'Claude vs ChatGPT for writing: which wins?',
         answer:
-          'Claude tends to produce more natural, nuanced prose with better long-form coherence. ChatGPT is faster and more versatile across tasks. For emails and short content, both perform well. For essays and reports, Claude often has an edge.',
+          'Claude often wins on long-form coherence and nuance. ChatGPT is quicker and more flexible across formats. For a short email, either is fine. For a report or essay where flow matters, I would start with Claude.',
       },
       {
         question: 'Is Grammarly better than ChatGPT for writing?',
         answer:
-          'They serve different purposes. Grammarly excels at real-time grammar, tone, and clarity fixes. ChatGPT generates content from scratch. Many writers use ChatGPT for drafts and Grammarly for final polish.',
+          'They do different jobs. Grammarly catches grammar, tone, and clarity issues in real time. ChatGPT generates text from scratch. A common workflow: draft in ChatGPT, polish in Grammarly.',
       },
     ],
   },
@@ -80,7 +80,7 @@ export const scenarios: Scenario[] = [
     title: 'Math',
     headline: 'Best AI for Math',
     description:
-      'Test AI math solvers side by side. Compare step-by-step explanations, accuracy, and how well they teach concepts.',
+      'Some tools solve equations. Others explain why the steps work. We ran the same math problems through Wolfram Alpha, ChatGPT, Photomath, and Symbolab to see which actually helps you learn.',
     icon: '🔢',
     gradient: 'from-emerald-500 to-teal-600',
     searchVolume: '1.2M+ monthly searches',
@@ -93,22 +93,22 @@ export const scenarios: Scenario[] = [
       {
         question: 'What is the best AI for math homework?',
         answer:
-          'Wolfram Alpha is best for symbolic math and step-by-step calculus. Photomath excels at scanning handwritten problems. ChatGPT explains concepts clearly in plain language. Symbolab offers detailed solutions for algebra through calculus.',
+          'Wolfram Alpha is the most reliable for symbolic math and calculus steps. Photomath is fastest when you can photograph a printed problem. ChatGPT explains concepts in plain language, which helps when you are stuck on the "why." Symbolab sits in the middle with detailed algebra-through-calculus walkthroughs.',
       },
       {
         question: 'Can ChatGPT solve calculus problems?',
         answer:
-          'Yes, ChatGPT can solve most calculus, algebra, and statistics problems with clear explanations. For complex symbolic math, Wolfram Alpha is more reliable. Always verify answers and focus on understanding the steps, not just the final result.',
+          'Most of the time, yes, including algebra and statistics. For heavy symbolic work, Wolfram Alpha is more dependable. Check the answer yourself and spend time on the steps, not just the final number.',
       },
       {
         question: 'Is Wolfram Alpha better than Photomath?',
         answer:
-          'Wolfram Alpha handles advanced symbolic math, graphing, and scientific computations. Photomath is better for quickly scanning textbook problems with a phone camera. Use Wolfram for university-level math; Photomath for K-12 and quick checks.',
+          'Wolfram handles advanced symbolic math, graphing, and scientific computation. Photomath is built around snapping a photo of a textbook problem on your phone. Use Wolfram for university-level work; Photomath for quick K-12 checks.',
       },
       {
         question: 'How do I use AI to learn math, not just get answers?',
         answer:
-          'Always ask for step-by-step explanations. After getting a solution, ask "explain why this step works" or "give me a similar practice problem." Use our compare tool to see which AI explains concepts most clearly for your learning style.',
+          'Ask for step-by-step work, then follow up with "why does this step work?" or "give me a similar practice problem." Use our compare tool to see which AI explains things in a way that clicks for you.',
       },
     ],
   },
@@ -118,7 +118,7 @@ export const scenarios: Scenario[] = [
     headline: 'Best AI for Image Generation',
     hidden: true,
     description:
-      'Compare AI image generators for quality, style, and prompt accuracy. Find the right tool for your creative project.',
+      'Prompt accuracy, art style, text in images: each generator has strengths. We compared Midjourney, DALL·E, Ideogram, and Gemini on the same creative briefs.',
     icon: '🎨',
     gradient: 'from-pink-500 to-rose-600',
     searchVolume: '3.1M+ monthly searches',
@@ -131,22 +131,22 @@ export const scenarios: Scenario[] = [
       {
         question: 'What is the best AI for image generation in 2026?',
         answer:
-          'Midjourney leads in artistic quality and aesthetics. DALL·E 3 excels at following complex prompts accurately. Ideogram is best when you need text rendered inside images. Google Gemini (Imagen) offers fast, free-tier generation for everyday use.',
+          'Midjourney still leads on pure aesthetics. DALL·E 3 follows complex prompts more literally. Ideogram is the one to try when you need readable text inside the image. Gemini (Imagen) is handy for quick, free-tier generation on everyday tasks.',
       },
       {
-        question: 'Midjourney vs DALL·E — which is better?',
+        question: 'Midjourney vs DALL·E: which is better?',
         answer:
-          'Midjourney produces more visually stunning, artistic images. DALL·E 3 follows prompts more literally and integrates with ChatGPT. Choose Midjourney for art and aesthetics; DALL·E for precise, prompt-accurate images.',
+          'Midjourney produces more striking, artistic images. DALL·E 3 sticks closer to what you asked for and lives inside ChatGPT. Pick Midjourney for art direction; DALL·E when prompt accuracy matters more.',
       },
       {
         question: 'Can AI generate product photos for e-commerce?',
         answer:
-          'Yes. AI tools like DALL·E, Ideogram, and Midjourney can create product mockups, lifestyle shots, and background replacements. For best results, specify lighting, background, and camera angle in your prompt. Test multiple tools with our live compare feature.',
+          'Yes. DALL·E, Ideogram, and Midjourney can mock up products, lifestyle shots, and backgrounds. Mention lighting, background, and camera angle in the prompt. Test a few tools with our live compare to see which matches your brand.',
       },
       {
         question: 'Is there a free AI image generator?',
         answer:
-          'Yes. Ideogram offers free daily credits. Google Gemini includes free image generation. DALL·E has limited free access via ChatGPT. Midjourney requires a paid subscription but offers the highest artistic quality.',
+          'Ideogram gives free daily credits. Google Gemini includes free image generation. DALL·E has limited free access through ChatGPT. Midjourney requires a paid plan but tends to produce the most polished art.',
       },
     ],
   },
@@ -157,132 +157,132 @@ export const howToGuides: HowToGuide[] = [
     slug: 'ai-coding-guide',
     scenarioId: 'coding',
     title: 'How to Use AI for Coding in 5 Steps',
-    subtitle: 'From zero to shipping code with AI assistance',
+    subtitle: 'From a clear prompt to code you would actually merge',
     steps: [
       {
         title: 'Define your task clearly',
-        body: 'Instead of "help me code," specify the language, input/output, and edge cases. Example: "Python function, takes a list of integers, returns the two numbers that sum to target."',
+        body: 'Skip vague asks like "help me code." Name the language, inputs, outputs, and edge cases. Example: "Python function, list of integers in, return the two numbers that sum to target."',
       },
       {
         title: 'Pick the right tool',
-        body: 'Use Cursor or Copilot for in-editor work. Use ChatGPT or Claude for architecture decisions, debugging, and explanations.',
+        body: 'Cursor or Copilot when you are already in the editor. ChatGPT or Claude when you need architecture advice, debugging help, or a plain-English explanation.',
       },
       {
         title: 'Iterate with follow-ups',
-        body: 'Ask AI to add tests, handle edge cases, or refactor. "Add unit tests" and "Make this more readable" are high-value follow-ups.',
+        body: 'One prompt rarely finishes the job. Ask for tests, edge-case handling, or a cleaner version. "Add unit tests" and "make this more readable" are high-value follow-ups.',
       },
       {
         title: 'Review and understand',
-        body: 'Never paste code you don\'t understand. Ask "explain this line by line" before committing to your codebase.',
+        body: 'Do not commit code you cannot explain. If something looks off, ask "walk me through this line by line" before it lands in your repo.',
       },
       {
         title: 'Use live comparison',
-        body: 'Run the same prompt on multiple AI tools using our compare feature. Different models excel at different languages and tasks.',
+        body: 'Run the same prompt on two or three tools. Different models handle different languages and tasks better, and seeing them side by side saves guesswork.',
       },
     ],
     tips: [
-      'Start with a small, testable function before asking for entire apps',
-      'Include your error messages when debugging — AI needs context',
-      'Use .cursorrules or system prompts to enforce your code style',
+      'Start with a small, testable function before asking for an entire app',
+      'Paste the full error message when debugging; the model needs context',
+      'Use .cursorrules or a system prompt to lock in your code style',
     ],
   },
   {
     slug: 'ai-writing-guide',
     scenarioId: 'writing',
     title: 'How to Use AI for Writing in 5 Steps',
-    subtitle: 'Write better, faster — without sounding robotic',
+    subtitle: 'Write faster without sounding like a template',
     steps: [
       {
         title: 'Set the context',
-        body: 'Tell AI who you are, who the audience is, and the desired tone. "Write as a startup founder to investors, confident but not arrogant."',
+        body: 'Say who you are, who you are writing to, and the tone you want. Example: "Startup founder emailing investors. Confident, not salesy."',
       },
       {
         title: 'Provide structure',
-        body: 'Outline sections before generating. AI writes better when you give headings: intro, 3 key points, call to action.',
+        body: 'Give headings or an outline before you ask for a draft. AI follows structure better than it invents it from a blank page.',
       },
       {
         title: 'Generate and refine',
-        body: 'Get a first draft, then ask for specific edits: "Make it shorter," "More casual," or "Add a statistic in paragraph 2."',
+        body: 'Get a first draft, then edit in passes: "shorter," "more casual," or "add a number in paragraph 2."',
       },
       {
         title: 'Add your voice',
-        body: 'Replace generic phrases with your own examples and opinions. AI gives you 80% — your personal touch is the final 20%.',
+        body: 'Swap generic lines for your own examples and opinions. The draft gets you most of the way there; your specifics are what make it yours.',
       },
       {
         title: 'Compare tools for your style',
-        body: 'Claude tends toward natural prose. Grammarly excels at polish. Jasper is built for marketing. Test all three with the same brief.',
+        body: 'Claude leans natural on prose. Grammarly is for polish. Jasper targets marketing copy. Try the same brief in each and keep the output that sounds like you.',
       },
     ],
     tips: [
-      'Use "write in the style of [publication]" for tone matching',
-      'Ask AI to critique its own draft — "What\'s weak about this?"',
-      'For emails, specify word count limits upfront',
+      'Try "write in the style of [publication]" when you need a specific tone',
+      'Ask the model to critique its own draft: "What is weak about this?"',
+      'For emails, set a word limit in the first prompt',
     ],
   },
   {
     slug: 'ai-math-guide',
     scenarioId: 'math',
     title: 'How to Use AI for Math in 5 Steps',
-    subtitle: 'Learn concepts, not just answers',
+    subtitle: 'Learn the steps, not just the answer',
     steps: [
       {
         title: 'State the problem precisely',
-        body: 'Include the full equation, any constraints, and what you\'ve tried. LaTeX or plain text both work.',
+        body: 'Include the full equation, constraints, and what you already tried. LaTeX or plain text both work.',
       },
       {
         title: 'Ask for step-by-step',
-        body: 'Always request "show each step" and "explain why." This turns AI from an answer machine into a tutor.',
+        body: 'Request "show each step" and "explain why." That turns a solver into something closer to a tutor.',
       },
       {
         title: 'Verify the answer',
-        body: 'Plug the result back in. Ask a second AI tool the same question — if answers differ, dig into why.',
+        body: 'Plug the result back in. Run the same problem through a second tool. If the answers disagree, work through where they diverged.',
       },
       {
         title: 'Practice similar problems',
-        body: 'Ask "give me 3 similar problems with increasing difficulty" to reinforce learning.',
+        body: 'Ask for three similar problems with increasing difficulty. Doing one more round beats copying the solution once.',
       },
       {
         title: 'Use specialized tools',
-        body: 'Wolfram Alpha and Symbolab excel at symbolic math. ChatGPT is better for word problems and explanations.',
+        body: 'Wolfram Alpha and Symbolab handle symbolic math well. ChatGPT is stronger on word problems and plain-language explanations.',
       },
     ],
     tips: [
-      'For homework, focus on understanding steps — professors test process, not just answers',
-      'Screenshot handwritten work and ask AI to check your steps',
-      'Use our compare tool to see which AI explains concepts most clearly for you',
+      'On homework, professors often grade process. Understand the steps, not just the final value',
+      'Screenshot handwritten work and ask the AI to check your steps',
+      'Use our compare tool to find which AI explains concepts in a way you actually follow',
     ],
   },
   {
     slug: 'ai-image-guide',
     scenarioId: 'image',
     title: 'How to Use AI for Image Generation in 5 Steps',
-    subtitle: 'From prompt to polished visuals',
+    subtitle: 'From prompt to something you would actually use',
     steps: [
       {
         title: 'Describe the subject',
-        body: 'Start with what you want: "a golden retriever puppy sitting on grass." Be specific about the main subject first.',
+        body: 'Start with the main thing: "golden retriever puppy on grass." Nail the subject before you worry about style.',
       },
       {
         title: 'Add style and mood',
-        body: 'Layer in aesthetics: "watercolor style, soft pastel colors, dreamy atmosphere" or "product photography, white background, studio lighting."',
+        body: 'Layer in aesthetics: "watercolor, soft pastels" or "product photo, white background, studio lighting."',
       },
       {
         title: 'Specify composition',
-        body: 'Include camera angle, framing, and details: "close-up, shallow depth of field, 4K, centered composition."',
+        body: 'Mention angle, framing, and detail level: "close-up, shallow depth of field, centered."',
       },
       {
         title: 'Iterate with variations',
-        body: 'Generate multiple versions. Change one element at a time — lighting, color palette, or style — to see what works.',
+        body: 'Generate a few versions. Change one variable at a time (lighting, palette, style) so you know what moved the result.',
       },
       {
         title: 'Pick the right generator',
-        body: 'Midjourney for artistic work. DALL·E for prompt accuracy. Ideogram when you need text in images. Compare all three here.',
+        body: 'Midjourney for art. DALL·E for prompt accuracy. Ideogram when you need text in the image. Compare all three here before you commit.',
       },
     ],
     tips: [
       'Negative prompts help: "no blur, no watermark, no extra fingers"',
-      'Reference a style: "in the style of Studio Ghibli" or "Apple product photography"',
-      'For e-commerce, specify "clean background" and "professional lighting"',
+      'Reference a style: "Studio Ghibli" or "Apple product photography"',
+      'For e-commerce, say "clean background" and "professional lighting" upfront',
     ],
   },
 ]

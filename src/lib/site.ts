@@ -1,7 +1,7 @@
 export const SITE_NAME = 'Best AI For'
 export const SITE_URL = import.meta.env.VITE_SITE_URL || 'https://best-ai-for.netlify.app'
 export const SITE_DESCRIPTION =
-  'Compare the best AI tools for coding, writing, and math. Run side-by-side live tests and find the right AI for your task.'
+  'We run the same prompt through multiple AI tools and show you the results. Pick a scenario (coding, writing, or math) and see which assistant actually fits your task.'
 export const SITE_KEYWORDS =
   'best ai for coding, best ai for writing, best ai for math, ai tool comparison, ai compare'
 

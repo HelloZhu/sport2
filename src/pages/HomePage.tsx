@@ -27,7 +27,7 @@ export default function HomePage() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-500" />
                 </span>
-                Based on 2025–2026 Google Trends data
+                Based on 2025-2026 Google Trends data
               </div>
 
               <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
@@ -39,8 +39,8 @@ export default function HomePage() {
               </h1>
 
               <p className="mt-4 text-base text-slate-400 sm:mt-6 sm:text-xl">
-                Compare AI tools side by side with live tests. Don't just read reviews — run the same
-                prompt on multiple AIs and see which one wins.
+                Stop guessing from review roundups. Run the same prompt on multiple AIs and read the
+                answers side by side before you pick a tool.
               </p>
 
               <div className="mt-6 flex w-full flex-col gap-3 sm:mt-8 sm:flex-row sm:justify-center">
@@ -73,7 +73,7 @@ export default function HomePage() {
           <div className="mb-8 text-center sm:mb-10">
             <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">Choose Your Scenario</h2>
             <p className="mt-2 text-slate-400">
-              Top trending "best AI for ___" searches on Google, ranked by monthly volume
+              The "best AI for ___" searches people actually type into Google, sorted by monthly volume
             </p>
           </div>
 
@@ -122,7 +122,7 @@ export default function HomePage() {
                 40+ In-Depth Guides
               </h2>
               <p className="mx-auto mt-2 max-w-xl text-sm text-slate-400 sm:text-base">
-                Topic-specific recommendations and head-to-head AI comparisons
+                Narrow picks for Python, essays, calculus, and more, plus direct tool matchups
               </p>
               <Link to="/guides" className="btn-primary mt-6 inline-flex w-full sm:w-auto">
                 Browse All Guides →
@@ -140,17 +140,17 @@ export default function HomePage() {
                 {
                   step: '1',
                   title: 'Pick a scenario',
-                  desc: 'Coding, writing, or math — the top "best AI for" searches.',
+                  desc: 'Coding, writing, or math. Start with the scenario that matches your task.',
                 },
                 {
                   step: '2',
                   title: 'Run live compare',
-                  desc: 'Enter your prompt. We send it to multiple AI tools simultaneously and show results side by side.',
+                  desc: 'Type your prompt once. We send it to several tools at the same time and line up the answers.',
                 },
                 {
                   step: '3',
                   title: 'Choose the winner',
-                  desc: 'See which AI handles your specific task best. Click through to start using it.',
+                  desc: 'Read the outputs, pick a winner for your use case, and jump to that tool.',
                 },
               ].map((item) => (
                 <div key={item.step} className="text-center">

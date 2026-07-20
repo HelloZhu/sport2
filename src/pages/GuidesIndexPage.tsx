@@ -8,7 +8,7 @@ export default function GuidesIndexPage() {
     <>
       <SEO
         title="AI Tool Guides & Comparisons"
-        description="Browse 40+ guides on the best AI tools for coding, writing, and math. Topic-specific recommendations and head-to-head comparisons."
+        description="Topic guides and head-to-head matchups for coding, writing, and math. 40+ pages with specific picks, not generic listicles."
         path="/guides"
         keywords="ai tool guides, best ai comparisons, ai tool reviews"
         jsonLd={[
@@ -25,7 +25,7 @@ export default function GuidesIndexPage() {
             AI Tool Guides & Comparisons
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-400 sm:text-base">
-            {allTopicPages.length + allVersusPages.length} in-depth guides to help you find the best AI for every task.
+            {allTopicPages.length + allVersusPages.length} guides for specific tasks and direct tool matchups.
           </p>
         </header>
 

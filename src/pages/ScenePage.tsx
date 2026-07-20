@@ -18,7 +18,7 @@ export default function ScenePage() {
   const scenarioTools = getToolsByIds(scenario.toolIds)
   const relatedGuides = getRelatedTopicPages(scenario.id)
 
-  const seoDescription = `${scenario.description} Compare ${scenarioTools.map((t) => t.name).join(', ')} with live side-by-side tests. Updated for 2026.`
+  const seoDescription = `${scenario.description} Run live side-by-side tests with ${scenarioTools.map((t) => t.name).join(', ')}.`
 
   return (
     <>
@@ -76,7 +76,7 @@ export default function ScenePage() {
             Top {scenario.title} AI Tools Ranked
           </h2>
           <p className="mt-1 text-sm text-slate-400">
-            Based on features, pricing, and user ratings — {scenario.searchVolume}
+            Ranked by features, pricing, and ratings ({scenario.searchVolume})
           </p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {scenarioTools.map((tool, i) => (
@@ -131,7 +131,7 @@ export default function ScenePage() {
             Still not sure? Run a live test.
           </h2>
           <p className="mx-auto mt-2 max-w-lg text-slate-400">
-            Enter your own prompt and see how each AI handles it — in real time, side by side.
+            Enter your own prompt and watch each AI respond in real time, side by side.
           </p>
           <Link to={`/compare/${scenario.id}`} className="btn-primary mt-5 inline-flex w-full px-8 py-3.5 sm:mt-6 sm:w-auto">
             ⚡ Compare {scenario.title} AI Tools Now
