@@ -26,6 +26,8 @@ export interface Scenario {
   toolIds: string[]
   samplePrompt: string
   howToSlug: string
+  seoKeywords: string
+  faqs: { question: string; answer: string }[]
 }
 
 export interface HowToGuide {

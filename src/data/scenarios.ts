@@ -13,6 +13,30 @@ export const scenarios: Scenario[] = [
     toolIds: ['cursor', 'chatgpt', 'github-copilot', 'claude'],
     samplePrompt: 'Write a Python function that checks if a string is a palindrome, with error handling and docstring.',
     howToSlug: 'ai-coding-guide',
+    seoKeywords:
+      'best ai for coding, best ai coding assistant, ai code generator, cursor vs copilot, chatgpt for programming',
+    faqs: [
+      {
+        question: 'What is the best AI for coding in 2026?',
+        answer:
+          'Cursor and ChatGPT are top choices for in-editor and conversational coding respectively. GitHub Copilot excels at inline autocomplete. Claude is strong for code explanation and refactoring. The best choice depends on whether you need inline suggestions (Cursor/Copilot) or conversational help (ChatGPT/Claude).',
+      },
+      {
+        question: 'Is ChatGPT good for programming?',
+        answer:
+          'Yes. ChatGPT is strong at writing functions, explaining errors, and converting code between languages. It works best when you provide clear requirements, language, and edge cases. Use our live compare tool to test it against other AI coding assistants.',
+      },
+      {
+        question: 'Cursor vs GitHub Copilot — which is better?',
+        answer:
+          'Cursor offers deeper codebase awareness and multi-model support in a full AI editor. GitHub Copilot provides faster inline autocomplete inside existing IDEs. Cursor is better for complex projects; Copilot is better for quick completions in VS Code or JetBrains.',
+      },
+      {
+        question: 'Can AI write production-ready code?',
+        answer:
+          'AI can generate solid first drafts, but you should always review, test, and understand the code before shipping. Use AI for boilerplate, tests, and refactoring — not as a replacement for code review and engineering judgment.',
+      },
+    ],
   },
   {
     id: 'writing',
@@ -26,6 +50,30 @@ export const scenarios: Scenario[] = [
     toolIds: ['claude', 'chatgpt', 'grammarly', 'jasper'],
     samplePrompt: 'Write a professional email declining a meeting politely but firmly, keeping it under 100 words.',
     howToSlug: 'ai-writing-guide',
+    seoKeywords:
+      'best ai for writing, ai writing assistant, ai essay writer, claude vs chatgpt writing, grammarly ai',
+    faqs: [
+      {
+        question: 'What is the best AI for writing?',
+        answer:
+          'Claude is widely regarded for natural, human-like prose. ChatGPT is versatile for all writing types. Grammarly is best for grammar and tone polish. Jasper targets marketing copy. Test all four with the same prompt using our side-by-side compare tool.',
+      },
+      {
+        question: 'Can AI write essays without being detected?',
+        answer:
+          'We do not recommend using AI to bypass academic integrity policies. AI is best used as a brainstorming and editing assistant. Always add your own analysis, examples, and voice to any AI-generated draft.',
+      },
+      {
+        question: 'Claude vs ChatGPT for writing — which wins?',
+        answer:
+          'Claude tends to produce more natural, nuanced prose with better long-form coherence. ChatGPT is faster and more versatile across tasks. For emails and short content, both perform well. For essays and reports, Claude often has an edge.',
+      },
+      {
+        question: 'Is Grammarly better than ChatGPT for writing?',
+        answer:
+          'They serve different purposes. Grammarly excels at real-time grammar, tone, and clarity fixes. ChatGPT generates content from scratch. Many writers use ChatGPT for drafts and Grammarly for final polish.',
+      },
+    ],
   },
   {
     id: 'math',
@@ -39,6 +87,30 @@ export const scenarios: Scenario[] = [
     toolIds: ['wolfram', 'chatgpt', 'photomath', 'symbolab'],
     samplePrompt: 'Solve: Find the derivative of f(x) = 3x² + 2x - 5. Show each step clearly.',
     howToSlug: 'ai-math-guide',
+    seoKeywords:
+      'best ai for math, ai math solver, ai homework help math, wolfram alpha vs chatgpt, photomath alternative',
+    faqs: [
+      {
+        question: 'What is the best AI for math homework?',
+        answer:
+          'Wolfram Alpha is best for symbolic math and step-by-step calculus. Photomath excels at scanning handwritten problems. ChatGPT explains concepts clearly in plain language. Symbolab offers detailed solutions for algebra through calculus.',
+      },
+      {
+        question: 'Can ChatGPT solve calculus problems?',
+        answer:
+          'Yes, ChatGPT can solve most calculus, algebra, and statistics problems with clear explanations. For complex symbolic math, Wolfram Alpha is more reliable. Always verify answers and focus on understanding the steps, not just the final result.',
+      },
+      {
+        question: 'Is Wolfram Alpha better than Photomath?',
+        answer:
+          'Wolfram Alpha handles advanced symbolic math, graphing, and scientific computations. Photomath is better for quickly scanning textbook problems with a phone camera. Use Wolfram for university-level math; Photomath for K-12 and quick checks.',
+      },
+      {
+        question: 'How do I use AI to learn math, not just get answers?',
+        answer:
+          'Always ask for step-by-step explanations. After getting a solution, ask "explain why this step works" or "give me a similar practice problem." Use our compare tool to see which AI explains concepts most clearly for your learning style.',
+      },
+    ],
   },
   {
     id: 'image',
@@ -52,6 +124,30 @@ export const scenarios: Scenario[] = [
     toolIds: ['midjourney', 'dalle', 'ideogram', 'gemini'],
     samplePrompt: 'A minimalist product photo of wireless earbuds on a marble surface, soft natural lighting, e-commerce style.',
     howToSlug: 'ai-image-guide',
+    seoKeywords:
+      'best ai for image generation, ai image generator, midjourney vs dalle, best ai art generator, ai product photo generator',
+    faqs: [
+      {
+        question: 'What is the best AI for image generation in 2026?',
+        answer:
+          'Midjourney leads in artistic quality and aesthetics. DALL·E 3 excels at following complex prompts accurately. Ideogram is best when you need text rendered inside images. Google Gemini (Imagen) offers fast, free-tier generation for everyday use.',
+      },
+      {
+        question: 'Midjourney vs DALL·E — which is better?',
+        answer:
+          'Midjourney produces more visually stunning, artistic images. DALL·E 3 follows prompts more literally and integrates with ChatGPT. Choose Midjourney for art and aesthetics; DALL·E for precise, prompt-accurate images.',
+      },
+      {
+        question: 'Can AI generate product photos for e-commerce?',
+        answer:
+          'Yes. AI tools like DALL·E, Ideogram, and Midjourney can create product mockups, lifestyle shots, and background replacements. For best results, specify lighting, background, and camera angle in your prompt. Test multiple tools with our live compare feature.',
+      },
+      {
+        question: 'Is there a free AI image generator?',
+        answer:
+          'Yes. Ideogram offers free daily credits. Google Gemini includes free image generation. DALL·E has limited free access via ChatGPT. Midjourney requires a paid subscription but offers the highest artistic quality.',
+      },
+    ],
   },
 ]
 
