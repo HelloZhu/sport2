@@ -30,13 +30,39 @@ Built from Google Trends data — targeting the fastest-growing "best AI for ___
 
 ### Enable live AI responses (optional)
 
-In Netlify dashboard → **Site settings** → **Environment variables**, add:
+In Netlify dashboard → **Site settings** → **Environment variables**, add one of:
+
+#### Option A: DeepSeek (recommended)
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `DEEPSEEK_API_KEY` | Yes | Your DeepSeek API key from [platform.deepseek.com](https://platform.deepseek.com) |
+| `DEEPSEEK_MODEL` | No | `deepseek-chat` (default) or `deepseek-reasoner` for math |
+| `DEEPSEEK_API_BASE` | No | Default: `https://api.deepseek.com` |
+
+#### Option B: OpenAI
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `OPENAI_API_KEY` | Yes | Your OpenAI API key |
+| `OPENAI_MODEL` | No | Default: `gpt-4o-mini` |
+
+DeepSeek takes priority if both keys are set. Image generation tools always use demo mode (text-only APIs).
+
+Without an API key, the site runs in **demo mode** with realistic sample responses.
+
+### SEO configuration
+
+Set your production URL for canonical tags, sitemap, and Open Graph:
 
 | Variable | Description |
 |----------|-------------|
-| `OPENAI_API_KEY` | Your OpenAI API key for live ChatGPT/Claude responses |
+| `VITE_SITE_URL` | Your live site URL (e.g. `https://best-ai-for.netlify.app`) |
 
-Without an API key, the site runs in **demo mode** with realistic sample responses.
+Already configured in `netlify.toml`. Update if you use a custom domain.
+
+After deploying, submit your sitemap to Google Search Console:
+`https://your-domain.com/sitemap.xml`
 
 ## Local Development
 
@@ -48,6 +74,7 @@ npm install
 npm run dev
 
 # Start with Netlify Functions (recommended)
+# Create .env with DEEPSEEK_API_KEY=sk-... then:
 npx netlify dev
 ```
 

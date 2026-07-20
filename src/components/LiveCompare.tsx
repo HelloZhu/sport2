@@ -123,7 +123,8 @@ export default function LiveCompare({ scenarioId, defaultPrompt, toolIds }: Live
 
       {demoMode && results.length > 0 && (
         <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 px-4 py-3 text-sm text-amber-200">
-          <strong>Demo mode:</strong> Showing sample responses. Add an{' '}
+          <strong>Demo mode:</strong> Showing sample responses. Add{' '}
+          <code className="rounded bg-black/30 px-1.5 py-0.5 text-xs">DEEPSEEK_API_KEY</code> or{' '}
           <code className="rounded bg-black/30 px-1.5 py-0.5 text-xs">OPENAI_API_KEY</code> in
           Netlify environment variables for live results.
         </div>

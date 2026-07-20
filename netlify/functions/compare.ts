@@ -14,6 +14,13 @@ interface CompareResult {
   demo: boolean
 }
 
+interface AIConfig {
+  apiKey: string
+  baseUrl: string
+  model: string
+  provider: 'deepseek' | 'openai'
+}
+
 const TOOL_NAMES: Record<string, string> = {
   chatgpt: 'ChatGPT',
   claude: 'Claude',
@@ -28,6 +35,25 @@ const TOOL_NAMES: Record<string, string> = {
   midjourney: 'Midjourney',
   dalle: 'DALL·E 3',
   ideogram: 'Ideogram',
+}
+
+/** Tools that support live text generation (image tools stay in demo mode). */
+const LIVE_TEXT_TOOLS = new Set([
+  'chatgpt', 'claude', 'gemini', 'cursor', 'github-copilot',
+  'grammarly', 'jasper', 'wolfram', 'photomath', 'symbolab',
+])
+
+const TOOL_SYSTEM_PROMPTS: Record<string, string> = {
+  chatgpt: 'You are ChatGPT by OpenAI. Be helpful, clear, and well-structured. Provide practical, actionable answers.',
+  claude: 'You are Claude by Anthropic. Write in a natural, thoughtful tone. Be concise but thorough.',
+  gemini: 'You are Gemini by Google. Be fast and direct. Include relevant facts when helpful.',
+  cursor: 'You are an AI coding assistant inside the Cursor editor. Focus on clean, production-ready code with brief explanations.',
+  'github-copilot': 'You are GitHub Copilot. Provide concise inline code suggestions with minimal commentary.',
+  grammarly: 'You are Grammarly. Focus on grammar, clarity, tone, and writing quality. Suggest improvements.',
+  jasper: 'You are Jasper AI. Write compelling marketing copy with strong hooks and clear CTAs.',
+  wolfram: 'You are Wolfram Alpha. Provide precise mathematical solutions with step-by-step work.',
+  photomath: 'You are Photomath. Solve math problems with clear numbered steps, as if scanned from a textbook.',
+  symbolab: 'You are Symbolab. Show detailed symbolic math solutions with each transformation step.',
 }
 
 const DEMO_RESPONSES: Record<string, Record<string, string>> = {
@@ -199,30 +225,64 @@ Created a product photo matching your description:
   },
 }
 
-async function callOpenAI(prompt: string, model: string): Promise<string> {
-  const apiKey = process.env.OPENAI_API_KEY
-  if (!apiKey) throw new Error('No API key')
+function getAIConfig(): AIConfig | null {
+  // DeepSeek takes priority when configured
+  if (process.env.DEEPSEEK_API_KEY) {
+    return {
+      apiKey: process.env.DEEPSEEK_API_KEY,
+      baseUrl: process.env.DEEPSEEK_API_BASE || 'https://api.deepseek.com',
+      model: process.env.DEEPSEEK_MODEL || 'deepseek-chat',
+      provider: 'deepseek',
+    }
+  }
 
-  const res = await fetch('https://api.openai.com/v1/chat/completions', {
+  if (process.env.OPENAI_API_KEY) {
+    return {
+      apiKey: process.env.OPENAI_API_KEY,
+      baseUrl: process.env.OPENAI_API_BASE || 'https://api.openai.com/v1',
+      model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
+      provider: 'openai',
+    }
+  }
+
+  return null
+}
+
+async function callChatAPI(
+  prompt: string,
+  config: AIConfig,
+  systemPrompt?: string,
+): Promise<string> {
+  const base = config.baseUrl.replace(/\/$/, '')
+  const url = base.endsWith('/v1') ? `${base}/chat/completions` : `${base}/chat/completions`
+
+  const messages: { role: string; content: string }[] = []
+  if (systemPrompt) {
+    messages.push({ role: 'system', content: systemPrompt })
+  }
+  messages.push({ role: 'user', content: prompt })
+
+  const res = await fetch(url, {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${apiKey}`,
+      Authorization: `Bearer ${config.apiKey}`,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      model,
-      messages: [{ role: 'user', content: prompt }],
-      max_tokens: 1000,
+      model: config.model,
+      messages,
+      max_tokens: 1500,
+      temperature: 0.7,
     }),
   })
 
   if (!res.ok) {
     const err = await res.text()
-    throw new Error(`OpenAI error: ${err}`)
+    throw new Error(`${config.provider} API error (${res.status}): ${err}`)
   }
 
   const data = await res.json()
-  return data.choices[0].message.content
+  return data.choices?.[0]?.message?.content || 'No response generated.'
 }
 
 function getDemoResponse(scenarioId: string, toolId: string, prompt: string): string {
@@ -230,7 +290,7 @@ function getDemoResponse(scenarioId: string, toolId: string, prompt: string): st
   if (scenarioResponses?.[toolId]) {
     return scenarioResponses[toolId]
   }
-  return `[Demo response for ${TOOL_NAMES[toolId] || toolId}]\n\nPrompt received: "${prompt.slice(0, 100)}${prompt.length > 100 ? '...' : ''}"\n\nThis is a sample response. Configure OPENAI_API_KEY in Netlify for live AI results.`
+  return `[Demo response for ${TOOL_NAMES[toolId] || toolId}]\n\nPrompt received: "${prompt.slice(0, 100)}${prompt.length > 100 ? '...' : ''}"\n\nThis is a sample response. Configure DEEPSEEK_API_KEY or OPENAI_API_KEY in Netlify for live AI results.`
 }
 
 export const handler: Handler = async (event: HandlerEvent) => {
@@ -261,7 +321,7 @@ export const handler: Handler = async (event: HandlerEvent) => {
       }
     }
 
-    const hasApiKey = !!process.env.OPENAI_API_KEY
+    const aiConfig = getAIConfig()
     const results: CompareResult[] = []
 
     for (const toolId of toolIds.slice(0, 3)) {
@@ -269,15 +329,17 @@ export const handler: Handler = async (event: HandlerEvent) => {
       let output: string
       let demo = true
 
-      if (hasApiKey && (toolId === 'chatgpt' || toolId === 'claude')) {
+      const canUseLive = aiConfig && LIVE_TEXT_TOOLS.has(toolId) && scenarioId !== 'image'
+
+      if (canUseLive) {
         try {
-          output = await callOpenAI(prompt, 'gpt-4o-mini')
+          const systemPrompt = TOOL_SYSTEM_PROMPTS[toolId]
+          output = await callChatAPI(prompt, aiConfig, systemPrompt)
           demo = false
         } catch {
           output = getDemoResponse(scenarioId, toolId, prompt)
         }
       } else {
-        // Simulate realistic latency for demo mode
         await new Promise((r) => setTimeout(r, 400 + Math.random() * 800))
         output = getDemoResponse(scenarioId, toolId, prompt)
       }
@@ -300,6 +362,7 @@ export const handler: Handler = async (event: HandlerEvent) => {
       body: JSON.stringify({
         results,
         demoMode: results.every((r) => r.demo),
+        provider: aiConfig?.provider || null,
       }),
     }
   } catch (err) {
