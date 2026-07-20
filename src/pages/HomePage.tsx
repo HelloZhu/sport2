@@ -1,5 +1,5 @@
 import SEO, { websiteSchema } from '../components/SEO'
-import { scenarios } from '../data/scenarios'
+import { visibleScenarios } from '../data/scenarios'
 import { Link } from 'react-router-dom'
 import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME } from '../lib/site'
 
@@ -54,7 +54,7 @@ export default function HomePage() {
 
               <div className="mt-12 grid grid-cols-3 gap-4 text-center sm:gap-8">
                 {[
-                  { value: '4', label: 'Scenarios' },
+                  { value: '3', label: 'Scenarios' },
                   { value: '16+', label: 'AI Tools' },
                   { value: 'Live', label: 'Side-by-Side' },
                 ].map((stat) => (
@@ -78,7 +78,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2">
-            {scenarios.map((scenario) => (
+            {visibleScenarios.map((scenario) => (
               <article
                 key={scenario.id}
                 className="group glass-card overflow-hidden transition hover:border-white/20 hover:shadow-lg hover:shadow-brand-500/5"
@@ -123,7 +123,7 @@ export default function HomePage() {
                 {
                   step: '1',
                   title: 'Pick a scenario',
-                  desc: 'Coding, writing, math, or image generation — the top "best AI for" searches.',
+                  desc: 'Coding, writing, or math — the top "best AI for" searches.',
                 },
                 {
                   step: '2',

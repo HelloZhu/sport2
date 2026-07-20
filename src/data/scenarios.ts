@@ -116,6 +116,7 @@ export const scenarios: Scenario[] = [
     id: 'image',
     title: 'Image',
     headline: 'Best AI for Image Generation',
+    hidden: true,
     description:
       'Compare AI image generators for quality, style, and prompt accuracy. Find the right tool for your creative project.',
     icon: '🎨',
@@ -287,9 +288,15 @@ export const howToGuides: HowToGuide[] = [
 ]
 
 export function getScenario(id: string) {
-  return scenarios.find((s) => s.id === id)
+  const scenario = scenarios.find((s) => s.id === id)
+  return scenario?.hidden ? undefined : scenario
 }
 
 export function getHowTo(slug: string) {
-  return howToGuides.find((g) => g.slug === slug)
+  const guide = howToGuides.find((g) => g.slug === slug)
+  if (!guide) return undefined
+  const scenario = scenarios.find((s) => s.id === guide.scenarioId)
+  return scenario?.hidden ? undefined : guide
 }
+
+export const visibleScenarios = scenarios.filter((s) => !s.hidden)

@@ -28,6 +28,7 @@ export interface Scenario {
   howToSlug: string
   seoKeywords: string
   faqs: { question: string; answer: string }[]
+  hidden?: boolean
 }
 
 export interface HowToGuide {

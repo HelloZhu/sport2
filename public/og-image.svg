@@ -15,5 +15,5 @@
   <text x="200" y="145" fill="white" font-family="system-ui,sans-serif" font-size="56" font-weight="bold">Best AI For</text>
   <text x="200" y="210" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="32">Compare &amp; Test AI Tools Side by Side</text>
   <rect x="200" y="260" width="280" height="50" rx="12" fill="url(#accent)"/>
-  <text x="340" y="295" text-anchor="middle" fill="white" font-family="system-ui,sans-serif" font-size="22" font-weight="600">Coding · Writing · Math · Image</text>
+  <text x="340" y="295" text-anchor="middle" fill="white" font-family="system-ui,sans-serif" font-size="22" font-weight="600">Coding · Writing · Math</text>
 </svg>

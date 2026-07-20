@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { scenarios } from '../data/scenarios'
+import { visibleScenarios } from '../data/scenarios'
 
 interface LayoutProps {
   children: React.ReactNode
@@ -23,7 +23,7 @@ export default function Layout({ children }: LayoutProps) {
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex">
-            {scenarios.map((s) => (
+            {visibleScenarios.map((s) => (
               <Link
                 key={s.id}
                 to={`/scene/${s.id}`}
@@ -52,7 +52,7 @@ export default function Layout({ children }: LayoutProps) {
               </p>
             </div>
             <div className="flex flex-wrap gap-4 text-sm text-slate-400">
-              {scenarios.map((s) => (
+              {visibleScenarios.map((s) => (
                 <Link key={s.id} to={`/scene/${s.id}`} className="hover:text-white">
                   {s.title}
                 </Link>

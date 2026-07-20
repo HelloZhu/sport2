@@ -5,21 +5,25 @@ import { fileURLToPath } from 'node:url'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const siteUrl = process.env.VITE_SITE_URL || 'https://best-ai-for.netlify.app'
 
+const hiddenScenarios = new Set(['image'])
+
 const routes = [
   '/',
   '/scene/coding',
   '/scene/writing',
   '/scene/math',
-  '/scene/image',
   '/compare/coding',
   '/compare/writing',
   '/compare/math',
-  '/compare/image',
   '/how-to/ai-coding-guide',
   '/how-to/ai-writing-guide',
   '/how-to/ai-math-guide',
-  '/how-to/ai-image-guide',
-]
+].filter((path) => {
+  for (const id of hiddenScenarios) {
+    if (path.includes(id)) return false
+  }
+  return true
+})
 
 const today = new Date().toISOString().split('T')[0]
 

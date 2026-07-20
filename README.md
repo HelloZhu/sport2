@@ -6,7 +6,7 @@ Built from Google Trends data — targeting the fastest-growing "best AI for ___
 
 ## Features
 
-- **4 Scenarios**: Coding, Writing, Math, Image Generation
+- **3 Scenarios**: Coding, Writing, Math
 - **Tool Comparisons**: Ranked cards + feature comparison tables
 - **Live Compare**: Run the same prompt on multiple AI tools side by side
 - **How-to Guides**: Step-by-step guides for each scenario
