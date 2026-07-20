@@ -54,7 +54,6 @@ export default function ScenePage() {
             {scenario.headline}
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-white/80 sm:text-base">{scenario.description}</p>
-          <p className="mt-2 text-xs text-white/60 sm:text-sm">{scenario.searchVolume}</p>
           <div className="mt-5 flex flex-col gap-2 sm:mt-6 sm:flex-row sm:flex-wrap sm:gap-3">
             <Link
               to={`/compare/${scenario.id}`}
@@ -76,7 +75,7 @@ export default function ScenePage() {
             Top {scenario.title} AI Tools Ranked
           </h2>
           <p className="mt-1 text-sm text-slate-400">
-            Ranked by features, pricing, and ratings ({scenario.searchVolume})
+            Ranked by features, pricing, and ratings
           </p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {scenarioTools.map((tool, i) => (

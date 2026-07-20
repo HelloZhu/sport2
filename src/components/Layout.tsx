@@ -85,9 +85,6 @@ export default function Layout({ children }: LayoutProps) {
               Privacy Policy
             </Link>
           </div>
-          <p className="mt-4 text-center text-xs text-slate-600">
-            © {new Date().getFullYear()} Best AI For. Affiliate links may earn commission.
-          </p>
         </div>
       </footer>
     </div>

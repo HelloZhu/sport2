@@ -2,7 +2,7 @@
 
 Compare AI tools side by side with live tests. Find the best AI for coding, writing, math, and image generation.
 
-Built from Google Trends data — targeting the fastest-growing "best AI for ___" search queries.
+Built to help you compare AI tools for coding, writing, and math with live side-by-side tests.
 
 ## Features
 
