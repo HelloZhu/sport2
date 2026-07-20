@@ -25,7 +25,7 @@ export default function HowToPage() {
         ]}
       />
 
-      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
+      <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-16">
         <Breadcrumb
           items={[
             { label: 'Home', path: '/' },
@@ -35,18 +35,18 @@ export default function HowToPage() {
         />
 
         <article itemScope itemType="https://schema.org/HowTo">
-          <h1 className="font-display text-3xl font-bold text-white sm:text-4xl" itemProp="name">
+          <h1 className="font-display text-2xl font-bold leading-tight text-white sm:text-4xl" itemProp="name">
             {guide.title}
           </h1>
           <p className="mt-3 text-lg text-slate-400" itemProp="description">
             {guide.subtitle}
           </p>
 
-          <div className="mt-10 space-y-8">
+          <div className="mt-8 space-y-6 sm:mt-10 sm:space-y-8">
             {guide.steps.map((step, i) => (
               <div
                 key={step.title}
-                className="flex gap-4"
+                className="flex gap-3 sm:gap-4"
                 itemProp="step"
                 itemScope
                 itemType="https://schema.org/HowToStep"
@@ -78,8 +78,8 @@ export default function HowToPage() {
             </ul>
           </aside>
 
-          <div className="mt-10 text-center">
-            <Link to={`/compare/${guide.scenarioId}`} className="btn-primary inline-flex px-8 py-3">
+          <div className="mt-8 text-center sm:mt-10">
+            <Link to={`/compare/${guide.scenarioId}`} className="btn-primary inline-flex w-full px-8 py-3.5 sm:w-auto">
               ⚡ Try Live Compare for {guide.scenarioId}
             </Link>
           </div>

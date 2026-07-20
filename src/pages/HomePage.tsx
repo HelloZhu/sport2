@@ -20,9 +20,9 @@ export default function HomePage() {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-brand-900/40 via-slate-950 to-slate-950" />
           <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wMiI+PHBhdGggIGQ9Ik0zNiAzNGg0djJoLTR6bTAtNHY0aC00di00em0wLTBoNHY0aC00di00em0wLTBoNHY0aC00di00em0wLTBoNHY0aC00di00eiIvPjwvZz48L2c+PC9zdmc+')] opacity-50" />
 
-          <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+          <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-28">
             <div className="mx-auto max-w-3xl text-center">
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-brand-500/10 px-4 py-1.5 text-sm text-brand-300">
+              <div className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-brand-500/20 bg-brand-500/10 px-3 py-1.5 text-xs text-brand-300 sm:mb-6 sm:px-4 sm:text-sm">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-500" />
@@ -30,7 +30,7 @@ export default function HomePage() {
                 Based on 2025–2026 Google Trends data
               </div>
 
-              <h1 className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+              <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
                 Find the{' '}
                 <span className="bg-gradient-to-r from-brand-400 to-violet-400 bg-clip-text text-transparent">
                   Best AI
@@ -38,21 +38,21 @@ export default function HomePage() {
                 for Your Task
               </h1>
 
-              <p className="mt-6 text-lg text-slate-400 sm:text-xl">
+              <p className="mt-4 text-base text-slate-400 sm:mt-6 sm:text-xl">
                 Compare AI tools side by side with live tests. Don't just read reviews — run the same
                 prompt on multiple AIs and see which one wins.
               </p>
 
-              <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-                <Link to="/compare/coding" className="btn-primary px-8 py-3 text-base">
+              <div className="mt-6 flex w-full flex-col gap-3 sm:mt-8 sm:flex-row sm:justify-center">
+                <Link to="/compare/coding" className="btn-primary w-full px-8 py-3.5 text-base sm:w-auto">
                   ⚡ Try Live Compare
                 </Link>
-                <a href="#scenarios" className="btn-secondary px-8 py-3 text-base">
+                <a href="#scenarios" className="btn-secondary w-full px-8 py-3.5 text-base sm:w-auto">
                   Browse Scenarios
                 </a>
               </div>
 
-              <div className="mt-12 grid grid-cols-3 gap-4 text-center sm:gap-8">
+              <div className="mt-10 grid grid-cols-3 gap-3 text-center sm:mt-12 sm:gap-8">
                 {[
                   { value: '3', label: 'Scenarios' },
                   { value: '16+', label: 'AI Tools' },
@@ -69,9 +69,9 @@ export default function HomePage() {
         </section>
 
         {/* Scenarios */}
-        <section id="scenarios" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-          <div className="mb-10 text-center">
-            <h2 className="font-display text-3xl font-bold text-white">Choose Your Scenario</h2>
+        <section id="scenarios" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-24">
+          <div className="mb-8 text-center sm:mb-10">
+            <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">Choose Your Scenario</h2>
             <p className="mt-2 text-slate-400">
               Top trending "best AI for ___" searches on Google, ranked by monthly volume
             </p>
@@ -92,9 +92,9 @@ export default function HomePage() {
                   </h3>
                   <p className="text-sm text-white/70">{scenario.searchVolume}</p>
                 </div>
-                <div className="p-6">
-                  <p className="text-sm text-slate-400">{scenario.description}</p>
-                  <div className="mt-4 flex items-center justify-between">
+                <div className="p-4 sm:p-6">
+                  <p className="text-sm leading-relaxed text-slate-400">{scenario.description}</p>
+                  <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <Link
                       to={`/scene/${scenario.id}`}
                       className="text-sm font-medium text-brand-400 group-hover:text-brand-300"
@@ -103,7 +103,7 @@ export default function HomePage() {
                     </Link>
                     <Link
                       to={`/compare/${scenario.id}`}
-                      className="rounded-lg bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-brand-500/20 hover:text-brand-300"
+                      className="flex min-h-10 items-center justify-center rounded-lg bg-white/5 px-3 py-2 text-xs font-medium text-slate-300 transition active:bg-brand-500/20 sm:justify-start sm:py-1.5"
                     >
                       ⚡ Live test
                     </Link>
@@ -116,9 +116,9 @@ export default function HomePage() {
 
         {/* How it works */}
         <section className="border-t border-white/10 bg-white/[0.02]">
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-            <h2 className="text-center font-display text-3xl font-bold text-white">How It Works</h2>
-            <div className="mt-12 grid gap-8 sm:grid-cols-3">
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-24">
+            <h2 className="text-center font-display text-2xl font-bold text-white sm:text-3xl">How It Works</h2>
+            <div className="mt-8 grid gap-6 sm:mt-12 sm:grid-cols-3 sm:gap-8">
               {[
                 {
                   step: '1',

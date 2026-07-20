@@ -17,11 +17,11 @@ export default function Breadcrumb({ items }: BreadcrumbProps) {
           <li key={item.label} className="flex items-center gap-1">
             {i > 0 && <span className="mx-1" aria-hidden="true">/</span>}
             {item.path ? (
-              <Link to={item.path} className="hover:text-slate-300">
+              <Link to={item.path} className="truncate hover:text-slate-300">
                 {item.label}
               </Link>
             ) : (
-              <span className="text-slate-300" aria-current="page">
+              <span className="truncate text-slate-300" aria-current="page">
                 {item.label}
               </span>
             )}

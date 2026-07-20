@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { visibleScenarios } from '../data/scenarios'
+import MobileNav from './MobileNav'
 
 interface LayoutProps {
   children: React.ReactNode
@@ -10,14 +11,16 @@ export default function Layout({ children }: LayoutProps) {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-violet-600 text-sm font-bold text-white">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/90 backdrop-blur-xl safe-top">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
+          <Link to="/" className="flex min-w-0 items-center gap-2.5">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-violet-600 text-sm font-bold text-white">
               AI
             </div>
-            <div>
-              <span className="font-display text-lg font-bold tracking-tight">Best AI For</span>
+            <div className="min-w-0">
+              <span className="block truncate font-display text-base font-bold tracking-tight sm:text-lg">
+                Best AI For
+              </span>
               <span className="hidden text-xs text-slate-400 sm:block">Compare & Test Side by Side</span>
             </div>
           </Link>
@@ -37,29 +40,35 @@ export default function Layout({ children }: LayoutProps) {
               </Link>
             ))}
           </nav>
+
+          <MobileNav />
         </div>
       </header>
 
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 overflow-x-hidden">{children}</main>
 
-      <footer className="border-t border-white/10 bg-slate-950">
-        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <footer className="border-t border-white/10 bg-slate-950 safe-bottom">
+        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="font-display text-sm font-semibold">Best AI For</p>
               <p className="mt-1 text-sm text-slate-400">
-                Compare AI tools with live side-by-side tests. Find the best AI for your task.
+                Compare AI tools with live side-by-side tests.
               </p>
             </div>
-            <div className="flex flex-wrap gap-4 text-sm text-slate-400">
+            <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-4">
               {visibleScenarios.map((s) => (
-                <Link key={s.id} to={`/scene/${s.id}`} className="hover:text-white">
-                  {s.title}
+                <Link
+                  key={s.id}
+                  to={`/scene/${s.id}`}
+                  className="flex min-h-10 items-center justify-center rounded-lg bg-white/5 px-3 py-2 text-sm text-slate-400 active:bg-white/10 sm:bg-transparent sm:p-0 sm:hover:text-white"
+                >
+                  {s.icon} {s.title}
                 </Link>
               ))}
             </div>
           </div>
-          <p className="mt-8 text-center text-xs text-slate-600">
+          <p className="mt-6 text-center text-xs text-slate-600 sm:mt-8">
             © {new Date().getFullYear()} Best AI For. Affiliate links may earn commission.
           </p>
         </div>

@@ -28,30 +28,30 @@ export default function ComparePage() {
         ]}
       />
 
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
+      <div className="mx-auto max-w-6xl px-4 py-6 pb-24 sm:px-6 sm:py-16 sm:pb-16">
         <Breadcrumb
           items={[
             { label: 'Home', path: '/' },
-            { label: scenario.headline, path: `/scene/${scenario.id}` },
-            { label: 'Live Compare' },
+            { label: scenario.title, path: `/scene/${scenario.id}` },
+            { label: 'Compare' },
           ]}
         />
 
-        <header className="mb-8">
-          <div className="flex items-center gap-3">
-            <span className="text-3xl" aria-hidden="true">{scenario.icon}</span>
-            <div>
-              <h1 className="font-display text-3xl font-bold text-white">
-                Live Compare: Best AI for {scenario.title}
+        <header className="mb-6 sm:mb-8">
+          <div className="flex items-start gap-3">
+            <span className="text-2xl sm:text-3xl" aria-hidden="true">{scenario.icon}</span>
+            <div className="min-w-0">
+              <h1 className="font-display text-xl font-bold leading-tight text-white sm:text-3xl">
+                Live Compare: {scenario.headline}
               </h1>
-              <p className="text-slate-400">
-                Run the same prompt on multiple AI tools and compare results instantly
+              <p className="mt-1 text-sm text-slate-400 sm:text-base">
+                Run the same prompt on multiple AI tools side by side
               </p>
             </div>
           </div>
         </header>
 
-        <div className="glass-card p-6 sm:p-8">
+        <div className="glass-card p-4 sm:p-8">
           <LiveCompare
             scenarioId={scenario.id}
             defaultPrompt={scenario.samplePrompt}
@@ -59,10 +59,10 @@ export default function ComparePage() {
           />
         </div>
 
-        <p className="mt-8 text-center">
+        <p className="mt-6 text-center sm:mt-8">
           <Link
             to={`/how-to/${scenario.howToSlug}`}
-            className="text-sm text-brand-400 hover:text-brand-300"
+            className="inline-flex min-h-11 items-center text-sm text-brand-400 active:text-brand-300"
           >
             📖 Read the {scenario.title.toLowerCase()} how-to guide →
           </Link>

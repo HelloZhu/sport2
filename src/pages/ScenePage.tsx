@@ -38,7 +38,7 @@ export default function ScenePage() {
         ]}
       />
 
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
+      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-16">
         <Breadcrumb
           items={[
             { label: 'Home', path: '/' },
@@ -46,31 +46,31 @@ export default function ScenePage() {
           ]}
         />
 
-        <header className={`rounded-2xl bg-gradient-to-r ${scenario.gradient} p-8 sm:p-10`}>
-          <span className="text-4xl" aria-hidden="true">{scenario.icon}</span>
-          <h1 className="mt-3 font-display text-3xl font-bold text-white sm:text-4xl">
+        <header className={`rounded-2xl bg-gradient-to-r ${scenario.gradient} p-5 sm:p-10`}>
+          <span className="text-3xl sm:text-4xl" aria-hidden="true">{scenario.icon}</span>
+          <h1 className="mt-2 font-display text-2xl font-bold text-white sm:mt-3 sm:text-4xl">
             {scenario.headline}
           </h1>
-          <p className="mt-2 max-w-2xl text-white/80">{scenario.description}</p>
-          <p className="mt-2 text-sm text-white/60">{scenario.searchVolume}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <p className="mt-2 max-w-2xl text-sm text-white/80 sm:text-base">{scenario.description}</p>
+          <p className="mt-2 text-xs text-white/60 sm:text-sm">{scenario.searchVolume}</p>
+          <div className="mt-5 flex flex-col gap-2 sm:mt-6 sm:flex-row sm:flex-wrap sm:gap-3">
             <Link
               to={`/compare/${scenario.id}`}
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 transition hover:bg-white/90"
+              className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition active:bg-white/90 sm:py-2.5"
             >
               ⚡ Run Live Compare
             </Link>
             <Link
               to={`/how-to/${scenario.howToSlug}`}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
+              className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/30 px-5 py-3 text-sm font-semibold text-white transition active:bg-white/10 sm:py-2.5"
             >
               📖 How-to Guide
             </Link>
           </div>
         </header>
 
-        <section className="mt-12" aria-labelledby="ranked-tools">
-          <h2 id="ranked-tools" className="font-display text-2xl font-bold text-white">
+        <section className="mt-8 sm:mt-12" aria-labelledby="ranked-tools">
+          <h2 id="ranked-tools" className="font-display text-xl font-bold text-white sm:text-2xl">
             Top {scenario.title} AI Tools Ranked
           </h2>
           <p className="mt-1 text-sm text-slate-400">
@@ -83,8 +83,8 @@ export default function ScenePage() {
           </div>
         </section>
 
-        <section className="mt-16" aria-labelledby="feature-comparison">
-          <h2 id="feature-comparison" className="font-display text-2xl font-bold text-white">
+        <section className="mt-10 sm:mt-16" aria-labelledby="feature-comparison">
+          <h2 id="feature-comparison" className="font-display text-xl font-bold text-white sm:text-2xl">
             {scenario.title} AI Tool Comparison Table
           </h2>
           <p className="mt-1 text-sm text-slate-400">
@@ -97,14 +97,14 @@ export default function ScenePage() {
 
         <FAQ faqs={scenario.faqs} />
 
-        <section className="mt-16 rounded-2xl border border-brand-500/20 bg-brand-500/5 p-8 text-center sm:p-12">
-          <h2 className="font-display text-2xl font-bold text-white">
+        <section className="mt-10 rounded-2xl border border-brand-500/20 bg-brand-500/5 p-5 text-center sm:mt-16 sm:p-12">
+          <h2 className="font-display text-xl font-bold text-white sm:text-2xl">
             Still not sure? Run a live test.
           </h2>
           <p className="mx-auto mt-2 max-w-lg text-slate-400">
             Enter your own prompt and see how each AI handles it — in real time, side by side.
           </p>
-          <Link to={`/compare/${scenario.id}`} className="btn-primary mt-6 inline-flex px-8 py-3">
+          <Link to={`/compare/${scenario.id}`} className="btn-primary mt-5 inline-flex w-full px-8 py-3.5 sm:mt-6 sm:w-auto">
             ⚡ Compare {scenario.title} AI Tools Now
           </Link>
         </section>

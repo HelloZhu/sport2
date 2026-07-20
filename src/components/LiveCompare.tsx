@@ -12,6 +12,7 @@ export default function LiveCompare({ scenarioId, defaultPrompt, toolIds }: Live
   const [prompt, setPrompt] = useState(defaultPrompt)
   const [selectedTools, setSelectedTools] = useState<string[]>(toolIds.slice(0, 2))
   const [results, setResults] = useState<CompareResult[]>([])
+  const [activeResult, setActiveResult] = useState(0)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [demoMode, setDemoMode] = useState(false)
@@ -31,6 +32,7 @@ export default function LiveCompare({ scenarioId, defaultPrompt, toolIds }: Live
     setLoading(true)
     setError('')
     setResults([])
+    setActiveResult(0)
 
     try {
       const res = await fetch('/api/compare', {
@@ -61,24 +63,25 @@ export default function LiveCompare({ scenarioId, defaultPrompt, toolIds }: Live
   const isImage = scenarioId === 'image'
 
   return (
-    <div className="space-y-6">
-      {/* Tool selector */}
+    <div className="space-y-5 sm:space-y-6">
+      {/* Tool selector — horizontal scroll on mobile */}
       <div>
         <label className="mb-2 block text-sm font-medium text-slate-300">
-          Select tools to compare (max 3)
+          Select tools to compare <span className="text-slate-500">(max 3)</span>
         </label>
-        <div className="flex flex-wrap gap-2">
+        <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 scrollbar-thin snap-x snap-mandatory">
           {toolIds.map((id) => {
             const tool = tools[id]
             const selected = selectedTools.includes(id)
             return (
               <button
                 key={id}
+                type="button"
                 onClick={() => toggleTool(id)}
-                className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium transition ${
+                className={`flex shrink-0 snap-start items-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium transition active:scale-[0.98] ${
                   selected
                     ? 'border-brand-500/50 bg-brand-500/10 text-brand-200'
-                    : 'border-white/10 bg-white/5 text-slate-400 hover:border-white/20'
+                    : 'border-white/10 bg-white/5 text-slate-400'
                 }`}
               >
                 <span
@@ -100,16 +103,18 @@ export default function LiveCompare({ scenarioId, defaultPrompt, toolIds }: Live
         <textarea
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
-          rows={4}
-          className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/30"
+          rows={5}
+          className="w-full resize-y rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-base text-white placeholder-slate-500 outline-none transition focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/30 sm:text-sm"
           placeholder={isImage ? 'Describe the image you want to generate...' : 'Enter your task or question...'}
         />
       </div>
 
+      {/* Desktop run button */}
       <button
+        type="button"
         onClick={runCompare}
         disabled={loading || !prompt.trim()}
-        className="btn-primary w-full sm:w-auto"
+        className="btn-primary hidden w-full sm:inline-flex sm:w-auto"
       >
         {loading ? (
           <>
@@ -121,12 +126,30 @@ export default function LiveCompare({ scenarioId, defaultPrompt, toolIds }: Live
         )}
       </button>
 
+      {/* Mobile sticky run button */}
+      <div className="sticky bottom-0 -mx-4 border-t border-white/10 bg-slate-950/95 px-4 py-3 backdrop-blur-xl safe-bottom sm:hidden">
+        <button
+          type="button"
+          onClick={runCompare}
+          disabled={loading || !prompt.trim()}
+          className="btn-primary w-full py-3.5 text-base"
+        >
+          {loading ? (
+            <>
+              <Spinner />
+              Running...
+            </>
+          ) : (
+            <>⚡ Run Side-by-Side Test</>
+          )}
+        </button>
+      </div>
+
       {demoMode && results.length > 0 && (
-        <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 px-4 py-3 text-sm text-amber-200">
+        <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 px-4 py-3 text-sm leading-relaxed text-amber-200">
           <strong>Demo mode:</strong> Showing sample responses. Add{' '}
-          <code className="rounded bg-black/30 px-1.5 py-0.5 text-xs">DEEPSEEK_API_KEY</code> or{' '}
-          <code className="rounded bg-black/30 px-1.5 py-0.5 text-xs">OPENAI_API_KEY</code> in
-          Netlify environment variables for live results.
+          <code className="rounded bg-black/30 px-1.5 py-0.5 text-xs">DEEPSEEK_API_KEY</code> in
+          Netlify for live results.
         </div>
       )}
 
@@ -138,54 +161,98 @@ export default function LiveCompare({ scenarioId, defaultPrompt, toolIds }: Live
 
       {/* Results */}
       {results.length > 0 && (
-        <div className={`grid gap-4 ${results.length > 1 ? 'md:grid-cols-2' : ''} ${results.length === 3 ? 'lg:grid-cols-3' : ''}`}>
-          {results.map((result) => {
-            const tool = tools[result.toolId]
-            return (
-              <div key={result.toolId} className="glass-card flex flex-col overflow-hidden">
-                <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-                  <div className="flex items-center gap-2">
+        <div className="space-y-4">
+          {/* Mobile: tab switcher */}
+          {results.length > 1 && (
+            <div className="flex gap-2 overflow-x-auto pb-1 md:hidden">
+              {results.map((result, i) => {
+                const tool = tools[result.toolId]
+                return (
+                  <button
+                    key={result.toolId}
+                    type="button"
+                    onClick={() => setActiveResult(i)}
+                    className={`flex shrink-0 items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition ${
+                      activeResult === i
+                        ? 'border-brand-500/50 bg-brand-500/10 text-brand-200'
+                        : 'border-white/10 bg-white/5 text-slate-400'
+                    }`}
+                  >
                     <span
-                      className="h-3 w-3 rounded-full"
+                      className="h-2 w-2 rounded-full"
                       style={{ backgroundColor: tool?.color || '#636ef1' }}
                     />
-                    <span className="font-semibold text-white">{result.toolName}</span>
-                    {result.demo && (
-                      <span className="rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-medium uppercase text-amber-400">
-                        Demo
-                      </span>
-                    )}
-                  </div>
-                  <span className="text-xs text-slate-500">{result.latencyMs}ms</span>
-                </div>
-                <div className="flex-1 overflow-auto p-4">
-                  {isImage && result.output.startsWith('http') ? (
-                    <img
-                      src={result.output}
-                      alt={`Generated by ${result.toolName}`}
-                      className="w-full rounded-lg"
-                    />
-                  ) : (
-                    <pre className="whitespace-pre-wrap break-words font-sans text-sm leading-relaxed text-slate-300">
-                      {result.output}
-                    </pre>
-                  )}
-                </div>
-                {tool && (
-                  <div className="border-t border-white/10 p-3">
-                    <a
-                      href={tool.affiliateUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block text-center text-xs font-medium text-brand-400 hover:text-brand-300"
-                    >
-                      Open {tool.name} →
-                    </a>
-                  </div>
-                )}
-              </div>
-            )
-          })}
+                    {result.toolName}
+                  </button>
+                )
+              })}
+            </div>
+          )}
+
+          {/* Mobile: single active result */}
+          <div className="md:hidden">
+            <ResultCard result={results[activeResult]} isImage={isImage} />
+          </div>
+
+          {/* Desktop: grid */}
+          <div
+            className={`hidden gap-4 md:grid ${
+              results.length > 1 ? 'md:grid-cols-2' : ''
+            } ${results.length === 3 ? 'lg:grid-cols-3' : ''}`}
+          >
+            {results.map((result) => (
+              <ResultCard key={result.toolId} result={result} isImage={isImage} />
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function ResultCard({ result, isImage }: { result: CompareResult; isImage: boolean }) {
+  const tool = tools[result.toolId]
+
+  return (
+    <div className="glass-card flex max-h-[60vh] flex-col overflow-hidden md:max-h-none">
+      <div className="flex items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
+        <div className="flex min-w-0 items-center gap-2">
+          <span
+            className="h-3 w-3 shrink-0 rounded-full"
+            style={{ backgroundColor: tool?.color || '#636ef1' }}
+          />
+          <span className="truncate font-semibold text-white">{result.toolName}</span>
+          {result.demo && (
+            <span className="shrink-0 rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-medium uppercase text-amber-400">
+              Demo
+            </span>
+          )}
+        </div>
+        <span className="shrink-0 text-xs text-slate-500">{result.latencyMs}ms</span>
+      </div>
+      <div className="flex-1 overflow-y-auto p-4">
+        {isImage && result.output.startsWith('http') ? (
+          <img
+            src={result.output}
+            alt={`Generated by ${result.toolName}`}
+            className="w-full rounded-lg"
+          />
+        ) : (
+          <pre className="whitespace-pre-wrap break-words font-sans text-sm leading-relaxed text-slate-300">
+            {result.output}
+          </pre>
+        )}
+      </div>
+      {tool && (
+        <div className="border-t border-white/10 p-3">
+          <a
+            href={tool.affiliateUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-h-11 items-center justify-center text-sm font-medium text-brand-400 active:text-brand-300"
+          >
+            Open {tool.name} →
+          </a>
         </div>
       )}
     </div>

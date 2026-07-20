@@ -9,7 +9,7 @@ interface ToolCardProps {
 
 export default function ToolCard({ tool, rank, showAffiliate = true }: ToolCardProps) {
   return (
-    <div className="glass-card flex flex-col p-5 transition hover:border-white/20">
+    <div className="glass-card flex flex-col p-4 transition hover:border-white/20 sm:p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           {rank && (
@@ -36,7 +36,7 @@ export default function ToolCard({ tool, rank, showAffiliate = true }: ToolCardP
 
       <p className="mt-3 text-sm text-slate-300">{tool.tagline}</p>
 
-      <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
+      <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
         <div className="rounded-lg bg-white/5 px-3 py-2">
           <span className="text-slate-500">Pricing</span>
           <p className="mt-0.5 font-medium text-slate-200">{tool.pricing}</p>
