@@ -6,6 +6,7 @@ import ComparisonTable from '../components/ComparisonTable'
 import FAQ from '../components/FAQ'
 import Breadcrumb from '../components/Breadcrumb'
 import SEO, { breadcrumbSchema, faqSchema, itemListSchema } from '../components/SEO'
+import { getRelatedTopicPages, allTopicPages } from '../data/longtail'
 import { absoluteUrl } from '../lib/site'
 
 export default function ScenePage() {
@@ -15,6 +16,7 @@ export default function ScenePage() {
   if (!scenario) return <Navigate to="/" replace />
 
   const scenarioTools = getToolsByIds(scenario.toolIds)
+  const relatedGuides = getRelatedTopicPages(scenario.id)
 
   const seoDescription = `${scenario.description} Compare ${scenarioTools.map((t) => t.name).join(', ')} with live side-by-side tests. Updated for 2026.`
 
@@ -96,6 +98,33 @@ export default function ScenePage() {
         </section>
 
         <FAQ faqs={scenario.faqs} />
+
+        {relatedGuides.length > 0 && (
+          <section className="mt-10 sm:mt-16" aria-labelledby="topic-guides">
+            <h2 id="topic-guides" className="font-display text-xl font-bold text-white sm:text-2xl">
+              Topic Guides
+            </h2>
+            <p className="mt-1 text-sm text-slate-400">
+              In-depth guides for specific {scenario.title.toLowerCase()} tasks
+            </p>
+            <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {relatedGuides.map((guide) => (
+                <Link
+                  key={guide.slug}
+                  to={`/best-ai-for-${guide.scenarioId}/${guide.slug}`}
+                  className="glass-card px-4 py-3 text-sm text-slate-300 transition active:bg-white/5"
+                >
+                  {guide.title}
+                </Link>
+              ))}
+            </div>
+            <p className="mt-4 text-center">
+              <Link to="/guides" className="text-sm text-brand-400 active:text-brand-300">
+                View all {allTopicPages.length}+ guides →
+              </Link>
+            </p>
+          </section>
+        )}
 
         <section className="mt-10 rounded-2xl border border-brand-500/20 bg-brand-500/5 p-5 text-center sm:mt-16 sm:p-12">
           <h2 className="font-display text-xl font-bold text-white sm:text-2xl">

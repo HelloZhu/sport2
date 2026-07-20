@@ -173,6 +173,19 @@ export const tools: Record<string, AITool> = {
     affiliateUrl: 'https://ideogram.ai',
     color: '#6366f1',
   },
+  'deepseek': {
+    id: 'deepseek',
+    name: 'DeepSeek',
+    provider: 'DeepSeek',
+    tagline: 'Cost-effective AI with strong reasoning',
+    pricing: 'Free / Pay-per-use API',
+    freeTier: 'Free chat + low-cost API',
+    rating: 4.6,
+    pros: ['Very low API cost', 'Strong reasoning', 'Good code generation', 'Open-weight models'],
+    cons: ['Less polished UI', 'Smaller ecosystem', 'Regional availability'],
+    affiliateUrl: 'https://platform.deepseek.com',
+    color: '#4d6bfe',
+  },
 }
 
 export function getToolsByIds(ids: string[]): AITool[] {

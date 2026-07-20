@@ -57,6 +57,12 @@ export default function Layout({ children }: LayoutProps) {
               </p>
             </div>
             <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-4">
+              <Link
+                to="/guides"
+                className="flex min-h-10 items-center justify-center rounded-lg bg-white/5 px-3 py-2 text-sm text-slate-400 active:bg-white/10 sm:bg-transparent sm:p-0 sm:hover:text-white"
+              >
+                Guides
+              </Link>
               {visibleScenarios.map((s) => (
                 <Link
                   key={s.id}

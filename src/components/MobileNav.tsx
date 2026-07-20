@@ -56,6 +56,16 @@ export default function MobileNav() {
               >
                 🏠 Home
               </Link>
+              <Link
+                to="/guides"
+                className={`flex min-h-11 items-center rounded-xl px-4 py-3 text-sm font-medium transition ${
+                  location.pathname === '/guides'
+                    ? 'bg-brand-500/15 text-brand-200'
+                    : 'text-slate-300 active:bg-white/5'
+                }`}
+              >
+                📚 All Guides
+              </Link>
               {visibleScenarios.map((s) => (
                 <Link
                   key={s.id}

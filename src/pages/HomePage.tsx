@@ -114,6 +114,23 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Guides hub */}
+        <section className="border-t border-white/10 bg-white/[0.02]">
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+            <div className="text-center">
+              <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
+                40+ In-Depth Guides
+              </h2>
+              <p className="mx-auto mt-2 max-w-xl text-sm text-slate-400 sm:text-base">
+                Topic-specific recommendations and head-to-head AI comparisons
+              </p>
+              <Link to="/guides" className="btn-primary mt-6 inline-flex w-full sm:w-auto">
+                Browse All Guides →
+              </Link>
+            </div>
+          </div>
+        </section>
+
         {/* How it works */}
         <section className="border-t border-white/10 bg-white/[0.02]">
           <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-24">
