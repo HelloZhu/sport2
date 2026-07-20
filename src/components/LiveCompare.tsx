@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react'
 import type { CompareResult, ScenarioId } from '../types'
 import { tools } from '../data/tools'
+import {
+  defaultUsage,
+  isLimitReached,
+  readCachedUsage,
+  writeCachedUsage,
+  type CompareUsage,
+} from '../lib/compareUsage'
 
 interface LiveCompareProps {
   scenarioId: ScenarioId
   defaultPrompt: string
   toolIds: string[]
-}
-
-interface UsageState {
-  remainingUses: number
-  dailyLimit: number
-  used: number
 }
 
 export default function LiveCompare({ scenarioId, defaultPrompt, toolIds }: LiveCompareProps) {
@@ -22,14 +23,19 @@ export default function LiveCompare({ scenarioId, defaultPrompt, toolIds }: Live
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [demoMode, setDemoMode] = useState(false)
-  const [usage, setUsage] = useState<UsageState | null>(null)
+  const [usage, setUsage] = useState<CompareUsage>(() => readCachedUsage() ?? defaultUsage())
+
+  const updateUsage = (next: CompareUsage) => {
+    setUsage(next)
+    writeCachedUsage(next)
+  }
 
   useEffect(() => {
     fetch('/api/compare')
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data && typeof data.remainingUses === 'number') {
-          setUsage({
+          updateUsage({
             remainingUses: data.remainingUses,
             dailyLimit: data.dailyLimit,
             used: data.used,
@@ -39,7 +45,7 @@ export default function LiveCompare({ scenarioId, defaultPrompt, toolIds }: Live
       .catch(() => {})
   }, [])
 
-  const limitReached = usage !== null && usage.remainingUses <= 0
+  const limitReached = isLimitReached(usage)
 
   const toggleTool = (id: string) => {
     setSelectedTools((prev) => {
@@ -53,6 +59,14 @@ export default function LiveCompare({ scenarioId, defaultPrompt, toolIds }: Live
 
   const runCompare = async () => {
     if (!prompt.trim()) return
+
+    if (isLimitReached(usage)) {
+      setError(
+        `Daily limit reached. You can run ${usage.dailyLimit} AI comparisons per day. Try again tomorrow.`,
+      )
+      return
+    }
+
     setLoading(true)
     setError('')
     setResults([])
@@ -72,7 +86,7 @@ export default function LiveCompare({ scenarioId, defaultPrompt, toolIds }: Live
       if (!res.ok) {
         const data = await res.json().catch(() => ({}))
         if (res.status === 429 && typeof data.dailyLimit === 'number') {
-          setUsage({
+          updateUsage({
             remainingUses: 0,
             dailyLimit: data.dailyLimit,
             used: data.used ?? data.dailyLimit,
@@ -85,7 +99,7 @@ export default function LiveCompare({ scenarioId, defaultPrompt, toolIds }: Live
       setResults(data.results)
       setDemoMode(data.demoMode)
       if (typeof data.remainingUses === 'number' && typeof data.dailyLimit === 'number') {
-        setUsage({
+        updateUsage({
           remainingUses: data.remainingUses,
           dailyLimit: data.dailyLimit,
           used: data.used ?? data.dailyLimit - data.remainingUses,
