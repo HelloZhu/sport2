@@ -53,7 +53,16 @@ export interface CompareResult {
   demo: boolean
 }
 
+export interface CompareUsageResponse {
+  remainingUses: number
+  dailyLimit: number
+  used: number
+}
+
 export interface CompareResponse {
   results: CompareResult[]
   demoMode: boolean
+  remainingUses?: number
+  dailyLimit?: number
+  used?: number
 }

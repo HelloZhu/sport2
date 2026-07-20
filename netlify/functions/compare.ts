@@ -1,4 +1,11 @@
 import type { Handler, HandlerEvent } from '@netlify/functions'
+import {
+  buildCookieHeader,
+  consumeRateLimit,
+  DAILY_LIMIT,
+  getRateLimitStatus,
+  resolveUserId,
+} from './lib/rateLimit'
 
 interface CompareRequest {
   prompt: string
@@ -293,16 +300,45 @@ function getDemoResponse(scenarioId: string, toolId: string, prompt: string): st
   return `[Demo response for ${TOOL_NAMES[toolId] || toolId}]\n\nPrompt received: "${prompt.slice(0, 100)}${prompt.length > 100 ? '...' : ''}"\n\nThis is a sample response. Configure DEEPSEEK_API_KEY or OPENAI_API_KEY in Netlify for live AI results.`
 }
 
+const CORS_HEADERS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+}
+
+function responseHeaders(setCookie?: string): Record<string, string> {
+  const headers: Record<string, string> = {
+    ...CORS_HEADERS,
+    'Content-Type': 'application/json',
+  }
+  if (setCookie) {
+    headers['Set-Cookie'] = setCookie
+  }
+  return headers
+}
+
 export const handler: Handler = async (event: HandlerEvent) => {
   if (event.httpMethod === 'OPTIONS') {
     return {
       statusCode: 200,
-      headers: {
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Headers': 'Content-Type',
-        'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      },
+      headers: CORS_HEADERS,
       body: '',
+    }
+  }
+
+  const { userId, isNew } = resolveUserId(event)
+  const setCookie = isNew ? buildCookieHeader(userId) : undefined
+
+  if (event.httpMethod === 'GET') {
+    const status = await getRateLimitStatus(userId)
+    return {
+      statusCode: 200,
+      headers: responseHeaders(setCookie),
+      body: JSON.stringify({
+        remainingUses: status.remaining,
+        dailyLimit: status.limit,
+        used: status.used,
+      }),
     }
   }
 
@@ -311,6 +347,20 @@ export const handler: Handler = async (event: HandlerEvent) => {
   }
 
   try {
+    const rateLimit = await getRateLimitStatus(userId)
+    if (!rateLimit.allowed) {
+      return {
+        statusCode: 429,
+        headers: responseHeaders(setCookie),
+        body: JSON.stringify({
+          error: `Daily limit reached. You can run ${DAILY_LIMIT} AI comparisons per day. Try again tomorrow.`,
+          remainingUses: 0,
+          dailyLimit: DAILY_LIMIT,
+          used: rateLimit.used,
+        }),
+      }
+    }
+
     const body: CompareRequest = JSON.parse(event.body || '{}')
     const { prompt, scenarioId, toolIds } = body
 
@@ -353,16 +403,18 @@ export const handler: Handler = async (event: HandlerEvent) => {
       })
     }
 
+    const usage = await consumeRateLimit(userId)
+
     return {
       statusCode: 200,
-      headers: {
-        'Content-Type': 'application/json',
-        'Access-Control-Allow-Origin': '*',
-      },
+      headers: responseHeaders(setCookie),
       body: JSON.stringify({
         results,
         demoMode: results.every((r) => r.demo),
         provider: aiConfig?.provider || null,
+        remainingUses: usage.remaining,
+        dailyLimit: usage.limit,
+        used: usage.used,
       }),
     }
   } catch (err) {
