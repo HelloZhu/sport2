@@ -8,6 +8,9 @@ const siteUrl = process.env.VITE_SITE_URL || 'https://best-ai-for.netlify.app'
 const baseRoutes = [
   '/',
   '/guides',
+  '/about',
+  '/contact',
+  '/privacy',
   '/scene/coding',
   '/scene/writing',
   '/scene/math',
@@ -52,6 +55,7 @@ function getPriority(path) {
   if (path.startsWith('/best-ai-for')) return '0.8'
   if (path.startsWith('/vs')) return '0.8'
   if (path === '/guides') return '0.9'
+  if (path === '/about' || path === '/contact' || path === '/privacy') return '0.4'
   return '0.7'
 }
 
